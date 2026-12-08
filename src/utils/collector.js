@@ -1,9 +1,11 @@
 import { BIPE_ALPHA, BIPE_BETA } from './scoringBipe.js';
 
+const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbz-gf776n9SPUwqQTtjATtD4GjzTiqmYBYinuIVjd0MVH43sxI1oW2S1cVHNKzfzzBhQQ/exec';
 const WEBHOOK_STORAGE_KEY = 'bipe_demo_webhook_override_v1';
 
 /**
- * Obtiene la URL del webhook de Google Apps Script (variable de build o ?webhook= válido).
+ * Obtiene la URL del webhook de Google Apps Script (variable de build, ?webhook= o valor por defecto).
  */
 export function resolveWebhookUrl() {
   const envUrl = (import.meta.env?.VITE_GSHEET_WEBHOOK_URL || '').trim();
@@ -25,7 +27,7 @@ export function resolveWebhookUrl() {
     }
   }
 
-  return envUrl;
+  return envUrl || DEFAULT_WEBHOOK_URL;
 }
 
 /**
